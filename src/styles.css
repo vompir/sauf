@@ -65,6 +65,10 @@ button {
   color: inherit;
 }
 
+main {
+  padding-top: var(--header-height);
+}
+
 h1,
 h2,
 h3,
@@ -162,8 +166,10 @@ section[id] {
 /* Header */
 
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  right: 0;
+  left: 0;
   z-index: 100;
   background: var(--paper);
   border-bottom: 1px solid var(--line);
@@ -177,10 +183,6 @@ section[id] {
   justify-content: space-between;
   gap: 24px;
   height: var(--header-height);
-}
-
-.site-header.is-compact .site-header__inner {
-  height: 60px;
 }
 
 .brand {

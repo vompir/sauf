@@ -7,17 +7,8 @@ interface HeaderProps {
 
 export function Header({ activeSection }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [compact, setCompact] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    const onScroll = () => setCompact(window.scrollY > 16);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -72,7 +63,7 @@ export function Header({ activeSection }: HeaderProps) {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <header className={`site-header${compact ? ' is-compact' : ''}`}>
+    <header className="site-header">
       <div className="container site-header__inner">
         <a className="brand" href="#top" aria-label="САУФ-Групп — на главную" onClick={closeMenu}>
           <span className="brand__strong">САУФ</span>
